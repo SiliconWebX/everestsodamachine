@@ -7,7 +7,6 @@ if (hamburger && navLinks) {
         navLinks.classList.toggle('active');
     });
 
-    // Close mobile menu when a link is clicked
     navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('active');
@@ -35,11 +34,16 @@ if (quoteForm) {
     quoteForm.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        const name = document.getElementById('name').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const machine = document.getElementById('machineType').value.trim() || 'Not specified';
-        const message = document.getElementById('message').value.trim() || 'No additional details';
+        const nameInput = document.getElementById('name');
+        const phoneInput = document.getElementById('phone');
+        const machineInput = document.getElementById('machineType');
+        const messageInput = document.getElementById('message');
         const formMessage = document.getElementById('formMessage');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+        const machine = (machineInput && machineInput.value.trim()) || 'Not specified';
+        const message = (messageInput && messageInput.value.trim()) || 'No additional details';
 
         // Country code + number, NO '+' or spaces
         const whatsappNumber = '919898709998';
@@ -52,7 +56,6 @@ if (quoteForm) {
             `*Message:* ${encodeURIComponent(message)}`;
 
         const whatsappURL = `https://wa.me/${whatsappNumber}?text=${text}`;
-
         window.open(whatsappURL, '_blank', 'noopener,noreferrer');
 
         if (formMessage) {
@@ -62,24 +65,26 @@ if (quoteForm) {
     });
 }
 
-
+// Optional fallback for any images using data-src
 const lazyImages = document.querySelectorAll('img[data-src]');
 
-if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const img = entry.target;
+if (lazyImages.length) {
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+                obs.unobserve(img);
+            });
+        }, { rootMargin: '200px 0px' });
+
+        lazyImages.forEach(img => observer.observe(img));
+    } else {
+        lazyImages.forEach(img => {
             img.src = img.dataset.src;
             img.removeAttribute('data-src');
-            obs.unobserve(img);
         });
-    }, { rootMargin: '200px 0px' });
-
-    lazyImages.forEach(img => observer.observe(img));
-} else {
-    lazyImages.forEach(img => {
-        img.src = img.dataset.src;
-        img.removeAttribute('data-src');
-    });
+    }
 }
