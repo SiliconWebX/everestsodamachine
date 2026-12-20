@@ -32,7 +32,7 @@ document.getElementById('quoteForm').addEventListener('submit', function(e) {
     // Replace with your WhatsApp number (country code + number, NO '+' or spaces)
     const whatsappNumber = '919898709998';
 
-    const text = `New Inquiry from Website:%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Machine:* ${encodeURIComponent(machine)}%0A*Message:* ${encodeURIComponent(message)}`;
+    const text = `New Inquiry from Website EverestSodaMachine.pages.dev:%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Machine:* ${encodeURIComponent(machine)}%0A*Message:* ${encodeURIComponent(message)}`;
 
     const whatsappURL = `https://wa.me/${whatsappNumber}?text=${text}`;
 
