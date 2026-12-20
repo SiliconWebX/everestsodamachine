@@ -392,3 +392,22 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Blur-up lazy loading */
+img.blur-lazy {
+    filter: blur(14px);
+    transform: scale(1.03);
+    transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+img.blur-lazy.is-loaded {
+    filter: blur(0);
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    img.blur-lazy {
+        transition: none;
+    }
+}

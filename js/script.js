@@ -88,3 +88,18 @@ if (lazyImages.length) {
         });
     }
 }
+
+
+// Blur-up reveal for lazy-loaded images
+function revealBlurImage(img) {
+    const markLoaded = () => img.classList.add('is-loaded');
+
+    if (img.complete && img.naturalWidth > 0) {
+        markLoaded();
+    } else {
+        img.addEventListener('load', markLoaded, { once: true });
+        img.addEventListener('error', markLoaded, { once: true });
+    }
+}
+
+document.querySelectorAll('img.blur-lazy').forEach(revealBlurImage);
