@@ -1,1 +1,1 @@
-# Everest Fountain Soda Machine | Everest Corporation | eVisiting Card by Silicon WebX
+# Everest Fountain Soda Machine | Everest Corporation | by Silicon WebX
